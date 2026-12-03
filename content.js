@@ -58,11 +58,11 @@ const PUSH = [
 ];
 
 const EDUCATION = [
-  { school: "Gurukul Public Secondary School", level: "Nursery to UKG", years: "2008 – 2011", result: "", photo: "img/edu-gurukul.jpg" },
-  { school: "Kathmandu Shikshyalaya Sec. School (Creme Learning Ambience School)", level: "Grade 2 to Grade 7", years: "2012 – 2017", result: "", photo: "img/edu-shikshyalaya.jpg" },
-  { school: "Shree Mansingh Dharma Sec. School", level: "Grade 8 to Grade 10", years: "2017 – 2020", result: "SEE GPA 4.0", photo: "img/edu-mansingh.jpg" },
+  { school: "Institute of Engineering, Pulchowk Campus", level: "Bachelor’s in Civil Engineering", years: "2023 – 2027", result: "Entrance Rank - 25", photo: "img/edu-ioe.jpg" },
   { school: "Kathmandu Model College", level: "Grade 11 to Grade 12", years: "2021 – 2023", result: "Grade 11 GPA 4.0 · Grade 12 GPA 3.77", photo: "img/edu-kmc.jpg" },
-  { school: "Institute of Engineering, Pulchowk Campus", level: "Bachelor’s in Civil Engineering", years: "2023 – 2027", result: "Entrance Rank - 25", photo: "img/edu-ioe.jpg" }
+  { school: "Shree Mansingh Dharma Sec. School", level: "Grade 8 to Grade 10", years: "2017 – 2020", result: "SEE GPA 4.0", photo: "img/edu-mansingh.jpg" },
+  { school: "Kathmandu Shikshyalaya Sec. School (Creme Learning Ambience School)", level: "Grade 2 to Grade 7", years: "2012 – 2017", result: "", photo: "img/edu-shikshyalaya.jpg" },
+{ school: "Gurukul Public Secondary School", level: "Nursery to UKG", years: "2008 – 2011", result: "", photo: "img/edu-gurukul.jpg" }
 ];
 
 const PROJECTS = [
