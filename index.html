@@ -177,14 +177,55 @@ body.alt main{display:none}
 @media(max-width:640px){.vids{grid-template-columns:1fr 1fr}.vid:last-child{display:none}}
 footer{border-top:1px solid #1d1d1d;padding:24px 0 34px;color:var(--grey);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---- Sea-voyage touches ---- */
+.wave{position:relative;height:clamp(60px,8vw,110px);background:var(--from);overflow:hidden;margin-top:-1px}
+.wave>svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:drift 18s linear infinite}
+.wave>svg path{fill:var(--to)}
+.wave>svg path.back{opacity:.45}
+@keyframes drift{to{transform:translateX(-50%)}}
+.sailer{position:absolute;bottom:42%;left:-80px;width:clamp(46px,5vw,70px);animation:sail 38s linear infinite;z-index:2}
+.sailer svg{width:100%;height:auto;display:block;animation:bob 3s ease-in-out infinite alternate}
+@keyframes sail{to{left:calc(100% + 80px)}}
+@keyframes bob{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.wave>svg,.sailer,.sailer svg{animation:none}.sailer{left:70%}}
+.compass{position:absolute;right:3%;top:20%;width:13cqw;opacity:.12;animation:spin 60s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.compass{display:none}}
+.quote{display:flex;gap:10px;align-items:flex-start}
+.quote:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a2 2 0 0 1 1 3.7V8h3v2h-3v9.9c2.6-.4 4.7-2.3 5.4-4.9H16l3-4 3 4h-1.6A9 9 0 0 1 3.6 15H2l3-4 3 4H5.6c.7 2.6 2.8 4.5 5.4 4.9V10H8V8h3V5.7A2 2 0 0 1 12 2z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a2 2 0 0 1 1 3.7V8h3v2h-3v9.9c2.6-.4 4.7-2.3 5.4-4.9H16l3-4 3 4h-1.6A9 9 0 0 1 3.6 15H2l3-4 3 4H5.6c.7 2.6 2.8 4.5 5.4 4.9V10H8V8h3V5.7A2 2 0 0 1 12 2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.quote span{font-style:normal;opacity:.8}
+/* wanted poster */
+.poster{background:#e8d6ab;background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 80% 90%,rgba(120,80,30,.25),transparent 45%);color:#3a2512;padding:clamp(16px,2vw,26px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(1.5deg);text-align:center;border:1px solid #c9ad74}
+.poster .w{font:400 clamp(44px,5.4vw,74px)/1 "Gilda Display",serif;letter-spacing:.06em}
+.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid #3a2512;margin:12px 0;filter:sepia(.35) contrast(1.05)}
+.poster .nm{font:400 clamp(22px,2.4vw,32px)/1.1 "Gilda Display",serif;letter-spacing:.04em}
+.poster .bt{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #3a2512;margin-top:10px;padding-top:8px;font-weight:600}
+.poster .bt b{font:400 clamp(20px,2.2vw,28px) "Gilda Display",serif}
+.poster small{display:block;margin-top:6px;font-style:italic;opacity:.8}
+/* languages */
+.langs{margin-top:clamp(36px,5vw,64px);display:grid;gap:clamp(26px,3vw,40px);max-width:1000px}
+.lang .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.lang .top b{font:400 clamp(22px,2.4vw,32px) "Gilda Display",serif}
+.lang .top span{color:#bdbdbd;font-size:14px}
+.lang .top i{font-style:normal;font-weight:600;color:var(--btn);margin-left:10px}
+.track{position:relative;height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#1e1e1e 0 10px,#262626 10px 20px);border:1px solid #333}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#2d6a3a,#e8d6ab);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.boat{position:absolute;top:50%;width:48px;transform:translate(-60%,-82%);left:0;transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
+.langs.go .fill{width:var(--p)}.langs.go .boat{left:var(--p)}
+@media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
+.anchor-foot{display:inline-flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#languages">Languages</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
 <section id="home" aria-label="Home">
  <div class="hero">
+  <svg class="compass" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff"><circle cx="50" cy="50" r="46" stroke-width="1.2"/><circle cx="50" cy="50" r="38" stroke-width=".6"/><path d="M50 4v92M4 50h92M18 18l64 64M82 18L18 82" stroke-width=".4"/><path d="M50 8l7 42-7 42-7-42z" fill="#fff" stroke="none"/><path d="M8 50l42-7 42 7-42 7z" fill="#fff" stroke="none" opacity=".6"/></svg>
   <div class="pill" id="tagline"></div>
   <h1 class="name serif" id="heroName"></h1>
   <div class="photo"><img id="heroPhoto" alt="Ishan Simkhada"></div>
@@ -207,7 +248,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section class="sec" id="about"><div class="wrap about">
  <div><h2 class="serif">About Me</h2><p class="quote" data-q="about"></p><div id="aboutText" style="margin-top:26px"></div></div>
- <img id="aboutPhoto" alt="Ishan by a river barrage, arms crossed">
+ <figure class="poster" style="margin:0"><div class="w">WANTED</div><img id="aboutPhoto" alt="Ishan by a river barrage, arms crossed"><div class="nm">ISHAN SIMKHADA</div><div class="bt"><span>Bounty</span><b>3,000,000,000</b></div><small>For building resilient, sustainable communities</small></figure>
+</div></section>
+
+<section class="sec" id="languages"><div class="wrap">
+ <h2 class="serif">Languages I Speak</h2><p class="quote" data-q="languages"></p>
+ <div class="langs" id="langList"></div>
 </div></section>
 
 <section class="sec inv" id="involvements"><div class="wrap">
@@ -249,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <div class="cgrid2" id="contactList"></div>
  <a class="collab" href="mailto:ishan.simkhada11@gmail.com" id="collab"><span class="arrow"></span>Let’s collaborate</a>
 </div></section>
-<footer><div class="wrap"><span id="foot"></span><a href="#home">Back to top</a></div></footer>
+<footer><div class="wrap"><span id="foot"></span><a class="anchor-foot" href="#home">Set sail back to the top</a></div></footer>
 </main>
 
 <section class="view" data-view="recipes" aria-label="Recipes by Ishan"></section>
@@ -274,7 +320,18 @@ $("#heroPhoto").src=SITE.photo;$("#aboutPhoto").src=SITE.aboutPhoto;
 $("#fields").innerHTML=SITE.fields.map(f=>`<span>${esc(f)}</span>`).join("");
 $("#short").textContent=SITE.shortAbout;
 $("#foot").textContent=`© ${new Date().getFullYear()} ${SITE.name} · ${SITE.location}`;
-document.querySelectorAll(".quote").forEach(el=>{const q=QUOTES[el.dataset.q];q?el.textContent=q:el.remove()});
+document.querySelectorAll(".quote").forEach(el=>{const q=QUOTES[el.dataset.q];q?el.innerHTML=`<em><span>From the logbook: </span>${esc(q)}</em>`:el.remove()});
+const boat='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M30 4v30" stroke="#e8d6ab" stroke-width="2"/><path d="M32 6q16 12 0 26z" fill="#f4ecd8"/><path d="M28 9q-12 10 0 22z" fill="#f4ecd8"/><path d="M32 2l10 3-10 3z" fill="#b23a3a"/><path d="M6 34h52l-8 10H14z" fill="#7a4e28" stroke="#3a2512" stroke-width="1.2"/></svg>';
+$("#langList").innerHTML=LANGUAGES.map(l=>`<div class="lang" style="--p:${Math.max(0,Math.min(100,+l.level||0))}%"><div class="top"><b>${esc(l.name)}</b><span>${esc(l.label)}<i>${Math.round(+l.level||0)}%</i></span></div><div class="track" role="meter" aria-label="${esc(l.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${+l.level||0}"><div class="fill"></div><div class="boat">${boat}</div></div></div>`).join("");
+const ll=$("#langList");
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ll.classList.add("go");io.disconnect()}},{threshold:.3});io.observe(ll)}else ll.classList.add("go");
+// waves between sections that change colour; a little ship sails the first one
+const C={home:"#000",education:"#255d2f",about:"#000",languages:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",others:"#fff",contact:"#000"};
+const ids=Object.keys(C);
+ids.forEach((id,i)=>{const nx=ids[i+1];if(!nx||C[id]===C[nx])return;const d=document.createElement("div");d.className="wave";d.setAttribute("aria-hidden","true");d.style.setProperty("--from",C[id]);d.style.setProperty("--to",C[nx]);
+ const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
+ d.innerHTML=`<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg>`+(id==="home"?`<div class="sailer">${boat}</div>`:"");
+ document.getElementById(nx).before(d)});
 $("#eduList").innerHTML=EDUCATION.map((e,i)=>`<div class="erow ${i%2?"r":""}"><img src="${esc(e.photo)}" alt="${esc(e.school)}"><div class="t"><b>${esc(e.school)}</b><br>${esc(e.level)}<br>${esc(e.years)}${e.result?`<br>${esc(e.result)}`:""}</div></div>`).join("");
 $("#aboutText").innerHTML=ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")+`<p>I work with ${esc(SOFTWARE.join(", "))}, and I am building toward a career in engineering and project management.</p>`;
 $("#invList").innerHTML=INVOLVEMENTS.map(v=>`<div class="row"><div class="role">${esc(v.role)}</div><div class="who"><div>${esc(v.name)}${v.org?`<br>${esc(v.org)}`:""}<br>${esc(v.years)}</div></div><i class="dot"></i></div>`).join("");

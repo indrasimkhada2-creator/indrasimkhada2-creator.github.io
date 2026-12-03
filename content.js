@@ -44,6 +44,16 @@ const ABOUT = [
   "I’m Ishan Simkhada, and I like to think of myself as someone who is always exploring. Some days you will find me cooking or baking something random I came across; other days I am swimming, watching anime, or just listening to music and trying out different instruments.",
   "Alongside that, I am a civil engineering student with a strong interest in project management, sustainability, disaster risk reduction, structural analysis, and transportation engineering. I enjoy understanding how engineering systems connect in the real world and how practical solutions can create more resilient and sustainable communities."
 ];
+/* LANGUAGES: level is a percent (0–100). Change the numbers or labels any time. */
+const LANGUAGES = [
+  { name: "Nepali", level: 100, label: "Native" },
+  { name: "English", level: 95, label: "Fluent" },
+  { name: "Hindi", level: 70, label: "Conversational" },
+  { name: "Japanese", level: 65, label: "Conversational, still learning" },
+  { name: "Spanish", level: 25, label: "Basic" }
+];
+QUOTES.languages = "Every new language is another sea you can sail.";
+
 const SOFTWARE = ["AutoCAD", "ETABS", "HEC-RAS", "ArcGIS", "QGIS", "GeoStudio", "DIANA"];
 
 const PUSH = [
