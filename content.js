@@ -1,0 +1,134 @@
+/* =====================================================================
+   EDIT YOUR WEBSITE HERE
+   Everything written on the site lives in this one file.
+   - Change any text between the quotes "like this".
+   - To add an item, copy one block { ... }, paste it below, and edit it.
+   - Keep the commas between items.
+   - Save (on GitHub: "Commit changes") and the site updates in about a minute.
+   ===================================================================== */
+
+const SITE = {
+  name: "Ishan Simkhada",
+  tagline: "One Piece has changed my life",
+  intro: "Civil engineering student at Pulchowk Campus, building toward engineering and project management.",
+  fields: ["Engineering", "Sustainability", "Construction"],
+  photo: "img/hero-cutout.png",
+  aboutPhoto: "img/about.jpg",
+  shortAbout: "I’m Ishan Simkhada, someone who is always exploring life through experiences. I enjoy cooking and baking, swimming, music, and anime, and I like trying new things just out of curiosity and for the joy of learning along the way.",
+  email: "ishan.simkhada11@gmail.com",
+  location: "Kathmandu, Nepal",
+  socials: [
+    { label: "LinkedIn", handle: "ishaanchamp101", url: "https://www.linkedin.com/in/ishaanchamp101/" },
+    { label: "Instagram", handle: "ishaanchamp101", url: "https://instagram.com/ishaanchamp101" },
+    { label: "Facebook", handle: "ishaanchamp101", url: "https://facebook.com/ishaanchamp101" },
+    { label: "TikTok", handle: "@ishaanchamp101", url: "https://www.tiktok.com/@ishaanchamp101" }
+  ]
+};
+
+/* One line from the logbook opens each page. Replace with your own favourites. */
+const QUOTES = {
+  home: "Every great voyage starts with someone stubborn enough to say: I’m going.",
+  about: "You don’t need the whole map. You need a crew, a direction, and the nerve to keep sailing.",
+  education: "Every island you leave behind teaches you something you needed for the next one.",
+  projects: "Build the ship with what you have, and keep fixing it while it sails.",
+  research: "A storm you have measured is a storm you can sail through.",
+  involvements: "Nobody reaches the far sea alone. Find your crew, then stand up for them.",
+  work: "Teaching someone to steer is the fastest way to learn the wheel yourself.",
+  certificates: "Treasure isn’t only what you carry home. It’s who you became on the way.",
+  recipes: "A crew that eats well sails far.",
+  gadgets: "Know your tools before the wind picks up.",
+  contact: "The horizon is wide and there’s room on deck. Come aboard."
+};
+
+const ABOUT = [
+  "I’m Ishan Simkhada, and I like to think of myself as someone who is always exploring. Some days you will find me cooking or baking something random I came across; other days I am swimming, watching anime, or just listening to music and trying out different instruments.",
+  "Alongside that, I am a civil engineering student with a strong interest in project management, sustainability, disaster risk reduction, structural analysis, and transportation engineering. I enjoy understanding how engineering systems connect in the real world and how practical solutions can create more resilient and sustainable communities."
+];
+const SOFTWARE = ["AutoCAD", "ETABS", "HEC-RAS", "ArcGIS", "QGIS", "GeoStudio", "DIANA"];
+
+const PUSH = [
+  { title: "Studying at Pulchowk", photo: "img/push-pulchowk.jpg", text: "Where engineering stopped being theory and became a way of thinking." },
+  { title: "Sustainability Solutions’ Mentorship", photo: "img/push-mentorship.jpg", text: "Showed me sustainability can be a career, not just a cause." },
+  { title: "Working with SENSE team", photo: "img/push-sense.jpg", text: "Building nature-based solutions on real sites, with real communities." },
+  { title: "OMLAS Fellowship", photo: "img/push-omlas.jpg", text: "Pushed me to lead with purpose and think beyond my own field." },
+  { title: "SEDS Family", photo: "img/push-seds.jpg", text: "The people who kept my curiosity pointed at the stars." },
+  { title: "EWB Team", photo: "img/push-ewb.jpg", text: "Taught me that engineering is ultimately about people." },
+  { title: "Being a teacher", photo: "img/push-teacher.jpg", text: "Explaining science to students made me understand it better myself." },
+  { title: "Team FUJITA", photo: "img/push-fujita.jpg", text: "A first look at how big projects come together, and where I want to grow." }
+];
+
+const EDUCATION = [
+  { school: "Gurukul Public Secondary School", level: "Nursery to UKG", years: "2008 – 2011", result: "", photo: "img/edu-gurukul.jpg" },
+  { school: "Kathmandu Shikshyalaya Sec. School (Creme Learning Ambience School)", level: "Grade 2 to Grade 7", years: "2012 – 2017", result: "", photo: "img/edu-shikshyalaya.jpg" },
+  { school: "Shree Mansingh Dharma Sec. School", level: "Grade 8 to Grade 10", years: "2017 – 2020", result: "SEE GPA 4.0", photo: "img/edu-mansingh.jpg" },
+  { school: "Kathmandu Model College", level: "Grade 11 to Grade 12", years: "2021 – 2023", result: "Grade 11 GPA 4.0 · Grade 12 GPA 3.77", photo: "img/edu-kmc.jpg" },
+  { school: "Institute of Engineering, Pulchowk Campus", level: "Bachelor’s in Civil Engineering", years: "2023 – 2027", result: "Entrance Rank - 25", photo: "img/edu-ioe.jpg" }
+];
+
+const PROJECTS = [
+  { title: "Floating Wetland System", org: "SENSE Nepal", text: "Design and construction of an artificial floating wetland for water treatment and biodiversity enhancement. Developed without concrete or plastic materials while maintaining buoyancy, using a community-engaged, nature-based approach.", tags: ["Water treatment", "Biodiversity", "Sustainable design"] },
+  { title: "Community-Led Floating Islands", org: "EGIS Team up for Climate Challenge, Italy", text: "AquaRevive Nepal: restoring urban waterways through community-led floating islands. Competed internationally, placing 5th among global teams.", tags: ["Climate action", "Urban waterways", "International"] },
+  { title: "Rain Garden Project", org: "SENSE Nepal, Jugal School, Kapan", text: "Supervised planning and implementation of a rain garden as a nature-based stormwater management solution. Guided students and stakeholders on site layout, drainage pathways, and maintenance.", tags: ["Stormwater management", "Community", "Education"] },
+  { title: "Project Prabaha", org: "Engineers Without Borders, Pulchowk", text: "Supervised the planning and implementation of a sanitary pad vending machine at Shree Mansingh Dharma Secondary School, supporting menstrual equity.", tags: ["Social impact", "Community development", "Inclusion"] }
+];
+
+const RESEARCH = [
+  { title: "Development of Fragility Curve for Un-reinforced Rubble Stone Nepali Masonry Buildings under Floods", org: "Pulchowk Campus", status: "Final year project, ongoing" },
+  { title: "Solar-Powered Edge-AI Smart Irrigation with Landslide Risk Monitoring for Nepal’s Terrace Farms", org: "Pulchowk Campus", status: "IEEE YESIST 12 Nepal Prelims 2026, TerraGuardians" },
+  { title: "Feasibility of Solid Waste Incineration in Developing Countries: A Systematic Review", org: "Pulchowk Campus", status: "Systematic review, ongoing" },
+  { title: "Familiarity and Comprehension of Road Traffic Signs among Drivers and Pedestrians in Nepal", org: "Research collaboration", status: "Data collection, SOTEN" }
+];
+
+const INVOLVEMENTS = [
+  { role: "Trailblazer", name: "Nagraj Trail Blazers Fellowship Program", org: "SENSE Nepal", years: "2025 – 2027" },
+  { role: "Mentee", name: "Sustainability Mentorship Program", org: "Sustainability Solutions", years: "2024 – 2025" },
+  { role: "Sponsorship Lead", name: "EWB Pulchowk", org: "Engineers Without Borders", years: "2023 – 2026" },
+  { role: "Graphics Designer", name: "SEDS Pulchowk", org: "Students for Exploration and Development of Space", years: "2023 – 2025" },
+  { role: "Technical Lead", name: "MAPS Pulchowk", org: "Mathematics and Physics Society", years: "2024 – 2025" },
+  { role: "Executive", name: "KAES", org: "KMC Alumni Engineering Sector", years: "2024 – 2025" },
+  { role: "General Member", name: "PMCARC", org: "Pulchowk Music Club and Research Center", years: "2023 – 2024" },
+  { role: "General Member", name: "PDC", org: "Pulchowk Dance Club", years: "2023 – 2025" },
+  { role: "General Member", name: "KVLC", org: "Kathmandu Valley Leo Club", years: "2024 – 2025" },
+  { role: "General Member", name: "CliMates Nepal", org: "", years: "2026 – Present" },
+  { role: "Fellow", name: "OMLAS", org: "One Million Leaders of Asia", years: "2025 – 2026" },
+  { role: "School President", name: "CWIN", org: "Child Workers in Nepal", years: "2018 – 2020" },
+  { role: "Student", name: "Japanese Language Training", org: "LeadX Nepal (Connect Job/ Fourth Valley Concierge)", years: "2026 – Present" }
+];
+
+/* Each role can list one or more places. */
+const WORK = [
+  { role: "Lecturer of Science", places: [["Him Rashmi High School", "Secondary level", "2025 – 2026"]] },
+  { role: "Lecturer of Maths", places: [["Shree Mansingh Dharma Secondary School", "Secondary Level", "2023 – 2024"], ["Bal Uddhar Sec. School", "+2 Level", "2023 – 2024"]] },
+  { role: "Site Engineer", places: [["Fujita Corporation", "2028 onwards", "(Placement secured in third year of Bachelor’s)"]] }
+];
+const WORK_PHOTOS = ["img/work-assembly.jpg", "img/work-classroom.jpg", "img/work-award.jpg"];
+
+/* CERTIFICATES
+   pdf:     the file inside the "certs" folder (or any web link)
+   image:   the preview picture inside "img/certs" (leave "" if none)
+   verify:  official checking link, or leave ""
+   date:    YYYY-MM-DD, used only for sorting (newest first)
+   shown:   the date as it appears on the site
+   group:   climate, water, lead or skills  */
+const CERTIFICATES = [
+  { title: "Flood Hazard and Exposure Mapping", issuer: "UNESCO", partners: "Flanders, Antea Group", type: "Course certificate", date: "2025-11-28", shown: "28 Nov 2025", group: "climate", about: "Mapping flood hazard and the people and assets exposed to it.", tags: ["Flood risk", "Hydrology", "Mapping"], image: "img/certs/unesco-flood-hazard-mapping.jpg", pdf: "certs/unesco-flood-hazard-mapping.pdf", verify: "https://openlearning.unesco.org/certificates/d92d49f711b24f5bbc3c8ba91b66f1a8" },
+  { title: "Leadership and Followership", issuer: "The Open University (OpenLearn)", partners: "", type: "Statement of participation", date: "2025-11-24", shown: "24 Nov 2025", group: "lead", about: "24-hour course on leadership and followership in the workplace, all tests passed. Course code LF_2.", tags: ["Leadership", "Teamwork"], image: "img/certs/openlearn-leadership-followership.jpg", pdf: "certs/openlearn-leadership-followership.pdf", verify: "" },
+  { title: "Landslide Risk Assessment, Monitoring, and Forecasting", issuer: "UNESCO", partners: "UNESCO Chair, University of Florence", type: "Course certificate", date: "2025-11-13", shown: "13 Nov 2025", group: "climate", about: "Assessing, monitoring and forecasting landslide risk.", tags: ["Landslides", "Geohazards", "DRR"], image: "img/certs/unesco-landslide-risk.jpg", pdf: "certs/unesco-landslide-risk.pdf", verify: "https://openlearning.unesco.org/certificates/9ecaf748a8ed413d86c02a1874f47a59" },
+  { title: "Introduction to Climate Risk Informed Decision Analysis (CRIDA)", issuer: "UNESCO", partners: "Flanders, ICIWaRM, AGWA, Deltares", type: "Course certificate", date: "2025-11-13", shown: "13 Nov 2025", group: "climate", about: "Making water-resources decisions that hold up under an uncertain climate.", tags: ["Climate adaptation", "Water resources"], image: "img/certs/unesco-crida.jpg", pdf: "certs/unesco-crida.pdf", verify: "https://openlearning.unesco.org/certificates/d3e2001ff3c64aaa90a83b64f66c9972" },
+  { title: "Forest and Water Nexus: Introduction", issuer: "FAO elearning Academy", partners: "", type: "Course certificate", date: "2025-11-05", shown: "5 Nov 2025", group: "water", about: "Passed the final test on how forests shape water supply and quality.", tags: ["Watersheds", "Forests"], image: "img/certs/fao-forest-water-nexus.jpg", pdf: "certs/fao-forest-water-nexus.pdf", verify: "https://elearning.fao.org/admin/tool/certificate/index.php?code=2102542742IS" },
+  { title: "Wetlands and Agriculture: Pathways to Sustainability", issuer: "FAO elearning Academy", partners: "", type: "Course certificate", date: "2025-11-05", shown: "5 Nov 2025", group: "water", about: "Passed the final test on managing wetlands alongside farming.", tags: ["Wetlands", "Sustainability"], image: "img/certs/fao-wetlands-agriculture.jpg", pdf: "certs/fao-wetlands-agriculture.pdf", verify: "https://elearning.fao.org/admin/tool/certificate/index.php?code=2341454466IS" },
+  { title: "Selection, Assessment and Purchase of Power Sources and Implements", issuer: "FAO elearning Academy", partners: "", type: "Course certificate", date: "2025-11-05", shown: "5 Nov 2025", group: "water", about: "Passed the final test on choosing and procuring farm power and machinery.", tags: ["Mechanisation", "Procurement"], image: "img/certs/fao-power-sources-implements.jpg", pdf: "certs/fao-power-sources-implements.pdf", verify: "https://elearning.fao.org/admin/tool/certificate/index.php?code=7811968444IS" },
+  { title: "Resilient Rivers: Watershed-based Management of Forests, Freshwater, and Inland Fisheries", issuer: "FAO elearning Academy", partners: "", type: "Course certificate", date: "2025-11-04", shown: "4 Nov 2025", group: "water", about: "Passed the final test on managing rivers at the scale of the whole watershed.", tags: ["Rivers", "Watershed management"], image: "img/certs/fao-resilient-rivers.jpg", pdf: "certs/fao-resilient-rivers.pdf", verify: "https://elearning.fao.org/admin/tool/certificate/index.php?code=5306141149IS" },
+  { title: "Aspire Leaders Program 2025, Module 1", issuer: "Aspire Institute", partners: "", type: "Module badge", date: "2025-11-01", shown: "2025", group: "lead", about: "Completed Module 1, Personal and Professional Development: 15 hours of active participation, the first of two core modules.", tags: ["Leadership", "Personal development"], image: "img/certs/aspire-leaders-module1.jpg", pdf: "certs/aspire-leaders-module1.pdf", verify: "" },
+  { title: "One Million Leaders Asia Fellowship 2025", issuer: "OML Global", partners: "NELIS Global", type: "Certificate of completion", date: "2025-10-26", shown: "26 Oct 2025", group: "lead", about: "Completed every requirement of the fellowship, March to October 2025.", tags: ["Fellowship", "Leadership"], image: "img/certs/omlas-fellowship-2025.jpg", pdf: "certs/omlas-fellowship-2025.pdf", verify: "" },
+  { title: "7-Day Online ArcGIS Training", issuer: "CESS-Nepal", partners: "", type: "Certificate of completion", date: "2025-08-04", shown: "12–19 Shrawan 2082", group: "skills", about: "Geospatial technologies, mapping and spatial analysis in ArcGIS.", tags: ["ArcGIS", "GIS", "Spatial analysis"], image: "img/certs/cess-arcgis-training.jpg", pdf: "certs/cess-arcgis-training.pdf", verify: "" },
+  { title: "Technical Lead, Maths and Physics Society", issuer: "MAPS, Pulchowk Campus", partners: "", type: "Certificate of appreciation", date: "2025-06-01", shown: "2025", group: "skills", about: "Recognised for outstanding contribution as Technical Lead.", tags: ["Leadership role", "Student society"], image: "img/certs/maps-technical-lead.jpg", pdf: "certs/maps-technical-lead.pdf", verify: "" },
+  { title: "Graphics Designer, SEDS Pulchowk", issuer: "SEDS Pulchowk", partners: "", type: "Certificate of appreciation", date: "2023-06-01", shown: "Tenure 2022–2023", group: "skills", about: "Recognised for serving as Graphics Designer; countersigned by the Campus Chief, IOE Pulchowk.", tags: ["Design", "Student society"], image: "", pdf: "https://drive.google.com/file/d/12UGfKV_tyYjA-ypKC9juv2ogQB0M-Yrw/view?usp=drivesdk", verify: "" }
+];
+
+const CERT_GROUPS = { climate: "Climate and hazards", water: "Water and environment", lead: "Leadership", skills: "Skills and roles" };
+
+const MEDIA = {
+  recipes: { intro: "Cooking and baking are how I unwind. Here are a few glimpses of what I have been making, straight from my TikTok.", url: "https://www.tiktok.com/@ishaanchamp101", where: "TikTok", handle: "@ishaanchamp101", items: ["Glimpse 01", "Glimpse 02", "Glimpse 03"] },
+  gadgets: { intro: "Short, honest takes on the gadgets I use and try out, straight from my Instagram.", url: "https://www.instagram.com/ishaanchamp102/", where: "Instagram", handle: "@ishaanchamp102", items: ["Review 01", "Review 02", "Review 03"] }
+};

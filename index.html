@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishan Simkhada</title>
+<meta name="description" content="Ishan Simkhada: civil engineering student at Pulchowk Campus. Projects, research, involvements and certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout follows Ishan's Canva site page for page: black home with the 3x3 button grid,
+   green education, black about, white involvements, green work, black projects/research/push/contact.
+   Colours are kept classic: the bright lime buttons are now ivory. To bring the lime back,
+   change --btn below to #c1ff72. */
+:root{--black:#000;--green:#255d2f;--white:#fff;--ink:#222;--grey:#868686;--dim:#3b3935;--card:#141414;
+ --btn:#ece6d6;--btnInk:#111;--tan:#e7c79a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--black);color:var(--white);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
+.serif{font-family:"Gilda Display",Georgia,serif;font-weight:400}
+h2.serif{font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
+.wrap{max-width:1366px;margin:0 auto;padding:0 clamp(18px,5.6vw,77px)}
+.sec{padding:clamp(48px,5.6vw,77px) 0}
+.quote{font:italic 15px/1.5 "Instrument Sans",sans-serif;color:var(--grey);margin:14px 0 0;max-width:60ch}
+.quote:before{content:"From the logbook — ";font-style:normal;opacity:.8}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--black);border-bottom:1px solid #1d1d1d}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.bar a{text-decoration:none;font-weight:600;font-size:14px}
+.bar nav{display:flex;gap:clamp(16px,4vw,46px)}
+/* HOME — positioned like the Canva page (1366 x 1002) */
+.hero{container-type:inline-size;position:relative;max-width:1366px;margin:0 auto;aspect-ratio:1366/952;overflow:hidden}
+.hero>*{position:absolute}
+.pill{left:36.2%;top:2.8%;width:27.6%;height:4.2cqw;border:1px solid #fff;border-radius:999px;display:grid;place-items:center;font:italic 1.6cqw "Instrument Sans",sans-serif;color:var(--btn)}
+.name{left:5.1%;top:8.8%;width:89.8%;text-align:center;font-size:11.13cqw;line-height:.94;margin:0}
+.name span{display:block}.name span+span{color:var(--dim)}
+.photo{left:5.1%;top:28.5%;width:37.5%;height:61%;overflow:hidden;opacity:.95}
+.photo img{width:100%;height:auto}
+.fields{left:50%;top:39.7%;width:38.5%;display:flex;gap:1.1cqw;justify-content:flex-start;color:#5c6150;font-size:1.35cqw}
+.fields span+span:before{content:"|";margin-right:1.1cqw;opacity:.7}
+.short{left:66.2%;top:46.6%;width:29.2%;font-size:1.05cqw;line-height:1.35;color:#fff;text-align:justify;margin:0}
+.grid{left:37.4%;top:65.6%;width:58%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.6cqw 4.25cqw}
+.b{display:grid;place-items:center;height:3.66cqw;border-radius:999px;background:var(--btn);color:var(--btnInk);text-decoration:none;font-size:1.3cqw;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:transform .15s,background .15s}
+.b:hover{transform:translateY(-2px);background:#fff}
+.wwm{left:5.1%;top:92.6%;display:flex;gap:.8cqw;align-items:center;font-size:1.2cqw;text-decoration:none}
+.arrow{display:inline-block;width:1.1em;height:1.1em;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;border-bottom-left-radius:6px;transform:translateY(-.25em);position:relative;flex:none}
+.arrow:after{content:"";position:absolute;right:-2px;bottom:-4.5px;border:4px solid transparent;border-left-color:currentColor}
+@media(max-width:760px){
+ .hero{aspect-ratio:auto;container-type:normal;padding:24px 18px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+ .hero>*{position:static}
+ .pill{width:auto;height:auto;padding:6px 18px;font-size:15px}
+ .name{width:auto;font-size:clamp(58px,18vw,90px);margin-top:14px}
+ .photo{width:62%;max-width:240px;height:auto;aspect-ratio:512/581;margin-top:-28px}
+ .fields{width:auto;justify-content:center;font-size:14px;gap:8px;margin-top:16px}.fields span+span:before{margin-right:8px}
+ .short{width:auto;font-size:15.5px;text-align:center;margin-top:12px}
+ .grid{width:100%;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+ .b{height:46px;font-size:15px}
+ .wwm{transform:none;font-size:15px;margin-top:20px}
+}
+/* EDUCATION (green) */
+.edu{background:var(--green)}
+.kicker{font-size:13px;font-weight:600}.kicker:after{content:"";display:block;width:171px;max-width:40%;border-top:2px solid #fff;margin-top:12px}
+.edu h2{margin-top:22px}
+.erow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(22px,5vw,80px);align-items:center;margin-top:clamp(40px,4.6vw,60px)}
+.erow img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.erow .t{font-size:clamp(17px,1.9vw,26px);line-height:1.4;text-align:right}
+.erow.r{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.erow.r .t{text-align:left}.erow.r img{order:2}
+.erow b{font-weight:700}
+@media(max-width:640px){.erow,.erow.r{grid-template-columns:120px 1fr;gap:16px}.erow.r img{order:0}.erow .t,.erow.r .t{text-align:left;font-size:16px}}
+/* ABOUT */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.about p{font-size:clamp(15.5px,1.3vw,18px);line-height:1.55;text-align:justify;margin:0 0 18px}
+.about img{width:100%;aspect-ratio:484/644;object-fit:cover}
+.about h2{margin-bottom:10px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:340px}}
+/* ROWS: involvements (white) + work (green) */
+.inv{background:var(--white);color:var(--ink)}
+.work{background:var(--green)}
+.rows{margin-top:clamp(30px,4vw,56px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;padding:20px 0 26px;position:relative}
+.row:after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:2px solid currentColor}
+.row:before{content:"";position:absolute;left:0;bottom:-3px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.row .dot{position:absolute;right:0;bottom:-3px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.row .role{font-size:clamp(17px,1.9vw,26px)}
+.row .who{text-align:right;font-size:clamp(13px,1.05vw,15px);line-height:1.4}
+.row .who div+div{margin-top:10px}
+.wphotos{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:clamp(12px,3vw,50px);margin-top:clamp(30px,4vw,56px)}
+.wphotos img{width:100%;aspect-ratio:auto;height:clamp(180px,29vw,399px);object-fit:cover}
+@media(max-width:640px){.row{grid-template-columns:1fr}.row .who{text-align:left}.wphotos{grid-template-columns:1fr 1fr}.wphotos img:nth-child(2){grid-column:1/-1;order:-1}}
+/* PROJECTS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:clamp(20px,4.7vw,64px);margin-top:clamp(30px,4vw,56px)}
+.pcard{background:var(--grey);padding:clamp(18px,1.6vw,24px);min-height:320px;display:flex;flex-direction:column}
+.pcard .n{font-size:12px;font-weight:600;opacity:.85}
+.pcard h3{font:700 clamp(22px,2.3vw,31px)/1.15 "Instrument Sans",sans-serif;margin:8px 0 6px}
+.pcard .org{color:var(--tan);font-size:15px;font-weight:500}
+.pcard p{margin:14px 0 0;font-size:15px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.chips span{background:#d9d9d9;color:#2b2b2b;font-size:12.5px;font-weight:600;padding:4px 10px;letter-spacing:.02em}
+/* RESEARCH */
+.rlist{margin-top:clamp(36px,5vw,70px);display:grid;gap:clamp(22px,2.6vw,36px)}
+.ritem{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:start}
+.ritem h3{font:400 clamp(17px,1.6vw,22px)/1.35 "Instrument Sans",sans-serif;margin:0}
+.ritem .org{font-size:13px;color:#bdbdbd;margin-top:2px}
+.ritem .st{text-align:right;font-size:13px;line-height:1.35}
+@media(max-width:640px){.ritem{grid-template-columns:1fr;gap:4px}.ritem .st{text-align:left;color:var(--btn)}}
+/* PUSH */
+.push{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,5vw,70px) clamp(16px,4vw,56px);margin-top:clamp(40px,5vw,70px)}
+.push img{width:100%;aspect-ratio:261/283;object-fit:cover;border-radius:999px 999px 0 0}
+.push h3{display:flex;gap:10px;font:500 clamp(15px,1.4vw,19px)/1.3 "Instrument Sans",sans-serif;margin:18px 0 0}
+.push h3 .arrow{margin-top:2px}
+.push p{font-size:13px;color:#bdbdbd;text-align:center;margin:12px 0 0}
+@media(max-width:900px){.push{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* CERTIFICATES ("Others") */
+.certs-sec{background:var(--white);color:var(--ink)}
+.certs-sec .lead{max-width:62ch;margin-top:12px;color:#555}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;align-items:center}
+.filter{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:500 14.5px "Instrument Sans",sans-serif;cursor:pointer}
+.filter[aria-pressed=true]{background:var(--ink);color:#fff}
+.search{flex:1 1 240px;min-height:42px;border-radius:999px;border:1.5px solid #cfcfcf;padding:0 18px;font:16px "Instrument Sans",sans-serif;color:var(--ink);background:#fff}
+.count{color:#666;font-size:14px;margin:16px 0 20px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
+.cert{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:16px}
+.shot{all:unset;cursor:zoom-in;display:block;aspect-ratio:16/10;background:#f2f2f2}
+.shot img{width:100%;height:100%;object-fit:contain;padding:12px}
+.shot:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.noshot{aspect-ratio:16/10;background:var(--green);color:#fff;display:grid;place-items:center;text-align:center;padding:16px}
+.noshot b{display:block;font:400 26px "Gilda Display",serif}
+.cert .meta{font-size:13px;color:#666;margin-top:14px}
+.cert h3{font:600 19px/1.3 "Instrument Sans",sans-serif;margin:4px 0 2px}
+.cert .iss{font-weight:500}
+.cert p{font-size:14.5px;color:#555;margin:8px 0 0}
+.cert .date{font-size:14px;margin-top:8px}
+.cert .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;border:1.5px solid var(--ink)}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:hover{background:var(--green);border-color:var(--green);color:#fff}
+.empty{grid-column:1/-1;padding:28px;text-align:center;border:1.5px dashed #ccc;color:#666}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb figure{margin:0;display:grid;gap:12px;justify-items:center;max-width:min(1000px,100%)}
+.lb img{max-height:74vh;background:#fff}
+.lb figcaption{color:#fff;text-align:center}
+.lb .row2{display:flex;gap:10px}
+.lb .btn{background:#fff;color:#111;border-color:#fff}.lb .btn.ghost{background:none;color:#fff}
+/* CONTACT */
+.cgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 30px;margin-top:clamp(36px,5vw,70px);max-width:1000px}
+.cgrid2 b{display:block;font-weight:500;font-size:clamp(16px,1.5vw,20px)}
+.cgrid2 a,.cgrid2 span{color:var(--grey);font-size:clamp(14px,1.3vw,18px);overflow-wrap:anywhere}
+.collab{display:flex;justify-content:flex-end;gap:14px;align-items:center;margin-top:clamp(40px,6vw,90px);font-size:clamp(16px,1.6vw,22px);text-decoration:none}
+@media(max-width:640px){.cgrid2{grid-template-columns:1fr 1fr}.collab{justify-content:flex-start}}
+/* RECIPES / GADGETS views */
+.view{display:none}.view.on{display:block}
+body.alt main{display:none}
+.vhead{display:flex;justify-content:space-between;align-items:center;padding-top:40px}
+.vpill{border:1.5px solid var(--btn);color:var(--btn);border-radius:999px;font-size:12px;font-weight:700;padding:6px 18px;letter-spacing:.06em}
+.back{font-size:14px;text-decoration:none}
+.view h2{font:400 clamp(42px,6.5vw,88px)/1.05 "Instrument Sans",sans-serif;margin:30px 0 16px}
+.view .intro{color:#9a9a9a;max-width:56ch;margin:0}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:40px}
+.vid{display:block;text-decoration:none}
+.vid .box{aspect-ratio:380/640;background:var(--card);border:1px solid #2a2a2a;border-radius:16px;position:relative;display:grid;place-items:center}
+.vid .num{position:absolute;left:22px;top:18px;color:var(--btn);font-weight:700;font-size:14px}
+.vid .play{width:96px;height:96px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
+.vid .play:after{content:"";border-left:26px solid #000;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.vid b{display:block;font-size:20px;margin-top:16px}
+.vid span{color:var(--btn);font-size:14px}
+.vid:hover .box{border-color:var(--btn)}
+.follow{display:flex;flex-direction:column;align-items:center;gap:10px;margin:56px 0 0}
+.follow a{background:var(--btn);color:#000;border-radius:999px;padding:22px 48px;font-weight:700;font-size:18px;text-decoration:none}
+.follow span{color:#9a9a9a;font-size:14px}
+.vfoot{display:flex;justify-content:space-between;border-top:8px solid #2a2a2a;margin-top:60px;padding:18px 0 40px;color:#6b6b6b;font-size:13px}
+@media(max-width:640px){.vids{grid-template-columns:1fr 1fr}.vid:last-child{display:none}}
+footer{border-top:1px solid #1d1d1d;padding:24px 0 34px;color:var(--grey);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<section id="home" aria-label="Home">
+ <div class="hero">
+  <div class="pill" id="tagline"></div>
+  <h1 class="name serif" id="heroName"></h1>
+  <div class="photo"><img id="heroPhoto" alt="Ishan Simkhada"></div>
+  <div class="fields" id="fields"></div>
+  <p class="short" id="short"></p>
+  <nav class="grid" aria-label="Sections">
+   <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
+   <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
+   <a class="b" href="#involvements">Involvements</a><a class="b" href="#others">Others</a><a class="b" href="#contact">Contact</a>
+  </nav>
+  <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
+ </div>
+</section>
+
+<section class="sec edu" id="education"><div class="wrap">
+ <div class="kicker">My Qualifications</div>
+ <h2 class="serif">Formal Education</h2><p class="quote" data-q="education"></p>
+ <div id="eduList"></div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+ <div><h2 class="serif">About Me</h2><p class="quote" data-q="about"></p><div id="aboutText" style="margin-top:26px"></div></div>
+ <img id="aboutPhoto" alt="Ishan by a river barrage, arms crossed">
+</div></section>
+
+<section class="sec inv" id="involvements"><div class="wrap">
+ <h2 class="serif">My Involvements</h2><p class="quote" data-q="involvements" style="color:#666"></p>
+ <div class="rows" id="invList"></div>
+</div></section>
+
+<section class="sec work" id="work"><div class="wrap">
+ <h2 class="serif">My Work</h2><p class="quote" data-q="work" style="color:#cfd9cf"></p>
+ <div class="rows" id="workList"></div>
+ <div class="wphotos" id="workPhotos"></div>
+</div></section>
+
+<section class="sec" id="projects"><div class="wrap">
+ <h2 class="serif">My Projects</h2><p class="quote" data-q="projects"></p>
+ <div class="pgrid" id="projList"></div>
+</div></section>
+
+<section class="sec" id="research"><div class="wrap">
+ <h2 class="serif">My Research</h2><p class="quote" data-q="research"></p>
+ <div class="rlist" id="resList"></div>
+</div></section>
+
+<section class="sec" id="push"><div class="wrap">
+ <h2 class="serif">What Gave Me the Push</h2>
+ <div class="push" id="pushList"></div>
+</div></section>
+
+<section class="sec certs-sec" id="others"><div class="wrap">
+ <h2 class="serif">Certificates</h2><p class="quote" data-q="certificates" style="color:#666"></p>
+ <p class="lead">Courses, trainings and recognitions. Select a preview to enlarge it, or open the original PDF.</p>
+ <div class="filters" id="filters"><input class="search" id="q" type="search" placeholder="Search by course, issuer or skill" aria-label="Search certificates"></div>
+ <p class="count" id="count" aria-live="polite"></p>
+ <div class="cgrid" id="certList"></div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+ <h2 class="serif">Reach Out<br>to Me</h2><p class="quote" data-q="contact"></p>
+ <div class="cgrid2" id="contactList"></div>
+ <a class="collab" href="mailto:ishan.simkhada11@gmail.com" id="collab"><span class="arrow"></span>Let’s collaborate</a>
+</div></section>
+<footer><div class="wrap"><span id="foot"></span><a href="#home">Back to top</a></div></footer>
+</main>
+
+<section class="view" data-view="recipes" aria-label="Recipes by Ishan"></section>
+<section class="view" data-view="gadgets" aria-label="Gadget reviews"></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview">
+ <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption>
+ <div class="row2"><a class="btn" id="lbPdf" target="_blank" rel="noopener">Open PDF</a><button class="btn ghost" id="lbClose">Close</button></div></figure>
+</div>
+
+<script src="content.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow='<span class="arrow" aria-hidden="true"></span>';
+const [first,...rest]=SITE.name.split(" ");
+$("#brand").textContent=SITE.name;
+$("#heroName").innerHTML=`<span>${esc(first)}</span><span>${esc(rest.join(" "))}</span>`;
+$("#tagline").textContent=SITE.tagline;
+$("#heroPhoto").src=SITE.photo;$("#aboutPhoto").src=SITE.aboutPhoto;
+$("#fields").innerHTML=SITE.fields.map(f=>`<span>${esc(f)}</span>`).join("");
+$("#short").textContent=SITE.shortAbout;
+$("#foot").textContent=`© ${new Date().getFullYear()} ${SITE.name} · ${SITE.location}`;
+document.querySelectorAll(".quote").forEach(el=>{const q=QUOTES[el.dataset.q];q?el.textContent=q:el.remove()});
+$("#eduList").innerHTML=EDUCATION.map((e,i)=>`<div class="erow ${i%2?"r":""}"><img src="${esc(e.photo)}" alt="${esc(e.school)}"><div class="t"><b>${esc(e.school)}</b><br>${esc(e.level)}<br>${esc(e.years)}${e.result?`<br>${esc(e.result)}`:""}</div></div>`).join("");
+$("#aboutText").innerHTML=ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")+`<p>I work with ${esc(SOFTWARE.join(", "))}, and I am building toward a career in engineering and project management.</p>`;
+$("#invList").innerHTML=INVOLVEMENTS.map(v=>`<div class="row"><div class="role">${esc(v.role)}</div><div class="who"><div>${esc(v.name)}${v.org?`<br>${esc(v.org)}`:""}<br>${esc(v.years)}</div></div><i class="dot"></i></div>`).join("");
+$("#workList").innerHTML=WORK.map(w=>`<div class="row"><div class="role">${esc(w.role)}</div><div class="who">${w.places.map(p=>`<div>${p.map(esc).join("<br>")}</div>`).join("")}</div><i class="dot"></i></div>`).join("");
+$("#workPhotos").innerHTML=WORK_PHOTOS.map(p=>`<img src="${esc(p)}" alt="">`).join("");
+$("#projList").innerHTML=PROJECTS.map((p,i)=>`<article class="pcard"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.title)}</h3><div class="org">${esc(p.org)}</div><p>${esc(p.text)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
+$("#resList").innerHTML=RESEARCH.map(r=>`<div class="ritem"><div><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div></div><div class="st">${esc(r.status)}</div></div>`).join("");
+$("#pushList").innerHTML=PUSH.map(p=>`<div><img src="${esc(p.photo)}" alt=""><h3>${arrow}<span>${esc(p.title)}</span></h3><p>${esc(p.text)}</p></div>`).join("");
+const soc=SITE.socials.filter(s=>s.label!=="TikTok");
+$("#contactList").innerHTML=`<div><b>Address</b><span>${esc(SITE.location)}</span></div><div><b>Email</b><span>${esc(SITE.email)}</span></div>`+soc.map(s=>`<div><b>${esc(s.label)}</b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.handle)}</a></div>`).join("");
+$("#collab").href="mailto:"+SITE.email;
+
+// recipes + gadgets views (same layout as the Canva pages)
+const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews"};
+for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
+ document.querySelector(`[data-view=${k}]`).innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div>
+ <h2>${TITLE[k]}</h2><p class="intro">${esc(m.intro)}</p>
+ <div class="vids">${m.items.map((it,i)=>`<a class="vid" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="box"><span class="num">0${i+1}</span><span class="play"></span></div><b>${esc(it)}</b><span>Watch on ${esc(m.where)} ↗</span></a>`).join("")}</div>
+ <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">Follow me on ${esc(m.where)} ↗</a><span>${esc(m.handle)}</span></div>
+ <div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div>`}
+
+// certificates
+let grp="all",q="";
+$("#filters").insertAdjacentHTML("afterbegin",[["all","All"],...Object.entries(CERT_GROUPS)].map(([k,n])=>`<button class="filter" data-g="${k}" aria-pressed="${k==="all"}">${esc(n)}</button>`).join(""));
+function draw(){
+ const list=CERTIFICATES.filter(c=>(grp==="all"||c.group===grp)&&(!q||[c.title,c.issuer,c.partners,c.about,c.tags.join(" ")].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ $("#count").textContent=`Showing ${list.length} of ${CERTIFICATES.length} certificates`;
+ $("#certList").innerHTML=list.length?list.map(c=>{const k=CERTIFICATES.indexOf(c);
+  const shot=c.image?`<button class="shot" data-k="${k}" aria-label="Enlarge ${esc(c.title)}"><img src="${esc(c.image)}" alt=""></button>`:`<div class="noshot"><div><b>${esc(c.issuer)}</b>${esc(c.type)}</div></div>`;
+  return `<article class="cert">${shot}<div class="meta">${esc(c.type)}</div><h3>${esc(c.title)}</h3><div class="iss">${esc(c.issuer)}${c.partners?` · with ${esc(c.partners)}`:""}</div><p>${esc(c.about)}</p><div class="date">${esc(c.shown)}</div>
+  <div class="acts"><a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener">View certificate (PDF)</a>${c.verify?`<a class="btn ghost" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify online</a>`:""}</div></article>`}).join(""):`<div class="empty">No certificates match that search.</div>`;
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest(".filter");if(!b)return;grp=b.dataset.g;document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});draw();
+let lf=null;
+const openLb=c=>{lf=document.activeElement;$("#lbImg").src=c.image;$("#lbImg").alt=c.title;$("#lbCap").textContent=`${c.title}, ${c.issuer}`;$("#lbPdf").href=c.pdf;$("#lb").classList.add("on");$("#lbClose").focus()};
+const closeLb=()=>{$("#lb").classList.remove("on");lf&&lf.focus()};
+$("#certList").addEventListener("click",e=>{const b=e.target.closest(".shot");if(b)openLb(CERTIFICATES[+b.dataset.k])});
+$("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+
+// views: recipes and gadgets open as their own page, everything else scrolls
+function route(){const h=location.hash.slice(1);const isView=h==="recipes"||h==="gadgets";
+ document.body.classList.toggle("alt",isView);
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
+ if(isView){scrollTo(0,0);document.title=`${TITLE[h]} · ${SITE.name}`}
+ else{document.title=SITE.name;const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())}}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
