@@ -34,20 +34,22 @@ h2.serif{font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
 .bar a{text-decoration:none;font-weight:600;font-size:14px}
 .bar nav{display:flex;gap:clamp(16px,4vw,46px)}
 /* HOME — positioned like the Canva page (1366 x 1002) */
-.hero{container-type:inline-size;position:relative;max-width:1366px;margin:0 auto;aspect-ratio:1366/952;overflow:hidden}
+.hero{container-type:inline-size;position:relative;max-width:1366px;margin:0 auto;aspect-ratio:1366/1040;overflow:hidden}
+.b.swim{grid-column:2}
+@media(max-width:760px){.b.swim{grid-column:auto}}
 .hero>*{position:absolute}
-.pill{left:36.2%;top:2.8%;width:27.6%;height:4.2cqw;border:1px solid #fff;border-radius:999px;display:grid;place-items:center;font:italic 1.6cqw "Instrument Sans",sans-serif;color:var(--btn)}
-.name{left:5.1%;top:8.8%;width:89.8%;text-align:center;font-size:11.13cqw;line-height:.94;margin:0}
+.pill{left:36.2%;top:2.6%;width:27.6%;height:4.2cqw;border:1px solid #fff;border-radius:999px;display:grid;place-items:center;font:italic 1.6cqw "Instrument Sans",sans-serif;color:var(--btn)}
+.name{left:5.1%;top:8.1%;width:89.8%;text-align:center;font-size:11.13cqw;line-height:.94;margin:0}
 .name span{display:block}.name span+span{color:var(--dim)}
-.photo{left:5.1%;top:28.5%;width:37.5%;height:61%;overflow:hidden;opacity:.95}
+.photo{left:5.1%;top:26.1%;width:37.5%;height:55.8%;overflow:hidden;opacity:.95}
 .photo img{width:100%;height:auto}
-.fields{left:50%;top:39.7%;width:38.5%;display:flex;gap:1.1cqw;justify-content:flex-start;color:#5c6150;font-size:1.35cqw}
+.fields{left:50%;top:36.3%;width:38.5%;display:flex;gap:1.1cqw;justify-content:flex-start;color:#5c6150;font-size:1.35cqw}
 .fields span+span:before{content:"|";margin-right:1.1cqw;opacity:.7}
-.short{left:66.2%;top:46.6%;width:29.2%;font-size:1.05cqw;line-height:1.35;color:#fff;text-align:justify;margin:0}
-.grid{left:37.4%;top:65.6%;width:58%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.6cqw 4.25cqw}
+.short{left:66.2%;top:42.7%;width:29.2%;font-size:1.05cqw;line-height:1.35;color:#fff;text-align:justify;margin:0}
+.grid{left:37.4%;top:60%;width:58%;display:grid;grid-template-columns:repeat(3,1fr);gap:3.6cqw 4.25cqw}
 .b{display:grid;place-items:center;height:3.66cqw;border-radius:999px;background:var(--btn);color:var(--btnInk);text-decoration:none;font-size:1.3cqw;font-weight:500;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:transform .15s,background .15s}
 .b:hover{transform:translateY(-2px);background:#fff}
-.wwm{left:5.1%;top:92.6%;display:flex;gap:.8cqw;align-items:center;font-size:1.2cqw;text-decoration:none}
+.wwm{left:5.1%;top:85%;display:flex;gap:.8cqw;align-items:center;font-size:1.2cqw;text-decoration:none}
 .arrow{display:inline-block;width:1.1em;height:1.1em;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;border-bottom-left-radius:6px;transform:translateY(-.25em);position:relative;flex:none}
 .arrow:after{content:"";position:absolute;right:-2px;bottom:-4.5px;border:4px solid transparent;border-left-color:currentColor}
 @media(max-width:760px){
@@ -218,6 +220,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .langs.go .fill{width:var(--p)}.langs.go .boat{left:var(--p)}
 @media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
 .anchor-foot{display:inline-flex;gap:8px;align-items:center}
+
+/* swimming + project media */
+.swims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:40px}
+.swim{margin:0}
+.swim video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;border:1px solid #2a2a2a;border-radius:16px;display:block}
+.swim figcaption{margin-top:14px}.swim b{display:block;font-size:19px}.swim span{color:#9a9a9a;font-size:14px}
+@media(max-width:760px){.swims{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.swims{grid-template-columns:1fr}}
+.pphotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.pph{all:unset;cursor:zoom-in;display:block;aspect-ratio:1;overflow:hidden;background:#6f6f6f}
+.pph img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.pph:hover img{transform:scale(1.05)}
+.pph:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pvid{margin:12px 0 0}.pvid video{width:100%;max-height:420px;background:#000;display:block}
+.pvid figcaption{font-size:13px;opacity:.85;margin-top:6px}
 </style>
 </head>
 <body>
@@ -236,6 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
    <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
    <a class="b" href="#involvements">Involvements</a><a class="b" href="#others">Others</a><a class="b" href="#contact">Contact</a>
+   <a class="b swim" href="#swimming">Swimming</a>
   </nav>
   <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
  </div>
@@ -298,6 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section class="view" data-view="recipes" aria-label="Recipes by Ishan"></section>
 <section class="view" data-view="gadgets" aria-label="Gadget reviews"></section>
+<section class="view" data-view="swimming" aria-label="Swimming"></section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview">
  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption>
@@ -342,14 +360,29 @@ const soc=SITE.socials.filter(s=>s.label!=="TikTok");
 $("#contactList").innerHTML=`<div><b>Address</b><span>${esc(SITE.location)}</span></div><div><b>Email</b><span>${esc(SITE.email)}</span></div>`+soc.map(s=>`<div><b>${esc(s.label)}</b><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.handle)}</a></div>`).join("");
 $("#collab").href="mailto:"+SITE.email;
 
+let lf=null;
 // recipes + gadgets views (same layout as the Canva pages)
-const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews"};
+const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming"};
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
  document.querySelector(`[data-view=${k}]`).innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div>
  <h2>${TITLE[k]}</h2><p class="intro">${esc(m.intro)}</p>
  <div class="vids">${m.items.map((it,i)=>`<a class="vid" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="box"><span class="num">0${i+1}</span><span class="play"></span></div><b>${esc(it)}</b><span>Watch on ${esc(m.where)} ↗</span></a>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">Follow me on ${esc(m.where)} ↗</a><span>${esc(m.handle)}</span></div>
  <div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div>`}
+
+// swimming page
+{const m=SWIMMING;document.querySelector('[data-view=swimming]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.swimming}</span><a class="back" href="#home">← Back to home</a></div>
+ <h2>Swimming</h2><p class="intro">${esc(m.intro)}</p>${QUOTES.swimming?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES.swimming)}</em></p>`:""}
+ <div class="swims">${m.clips.map(c=>`<figure class="swim"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
+ <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
+ <div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div>`;
+ document.querySelectorAll('.swim video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.swim video').forEach(o=>{if(o!==v)o.pause()})))}
+// project photos
+document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(!p.photos&&!p.video)return;
+ const ph=(p.photos||[]).map(u=>`<button class="pph" data-src="${esc(u)}" aria-label="Enlarge photo from ${esc(p.title)}"><img src="${esc(u)}" alt=""></button>`).join("");
+ const vid=p.video?`<figure class="pvid"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" controls playsinline preload="none"></video><figcaption>${esc(p.video.caption)}</figcaption></figure>`:"";
+ card.querySelector('.chips').insertAdjacentHTML('beforebegin',`<div class="pphotos">${ph}</div>${vid}`)});
+document.addEventListener('click',e=>{const b=e.target.closest('.pph');if(!b)return;lf=document.activeElement;$("#lbImg").src=b.dataset.src;$("#lbImg").alt="";$("#lbCap").textContent="";$("#lbPdf").style.display="none";$("#lb").classList.add("on");$("#lbClose").focus()});
 
 // certificates
 let grp="all",q="";
@@ -364,15 +397,14 @@ function draw(){
 }
 $("#filters").addEventListener("click",e=>{const b=e.target.closest(".filter");if(!b)return;grp=b.dataset.g;document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});draw();
-let lf=null;
-const openLb=c=>{lf=document.activeElement;$("#lbImg").src=c.image;$("#lbImg").alt=c.title;$("#lbCap").textContent=`${c.title}, ${c.issuer}`;$("#lbPdf").href=c.pdf;$("#lb").classList.add("on");$("#lbClose").focus()};
+const openLb=c=>{lf=document.activeElement;$("#lbPdf").style.display="";$("#lbImg").src=c.image;$("#lbImg").alt=c.title;$("#lbCap").textContent=`${c.title}, ${c.issuer}`;$("#lbPdf").href=c.pdf;$("#lb").classList.add("on");$("#lbClose").focus()};
 const closeLb=()=>{$("#lb").classList.remove("on");lf&&lf.focus()};
 $("#certList").addEventListener("click",e=>{const b=e.target.closest(".shot");if(b)openLb(CERTIFICATES[+b.dataset.k])});
 $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){const h=location.hash.slice(1);const isView=h==="recipes"||h==="gadgets";
+function route(){const h=location.hash.slice(1);const isView=h==="recipes"||h==="gadgets"||h==="swimming";
  document.body.classList.toggle("alt",isView);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  if(isView){scrollTo(0,0);document.title=`${TITLE[h]} · ${SITE.name}`}

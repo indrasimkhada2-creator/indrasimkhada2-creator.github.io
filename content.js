@@ -76,8 +76,11 @@ const EDUCATION = [
 ];
 
 const PROJECTS = [
-  { title: "Floating Wetland System", org: "SENSE Nepal", text: "Design and construction of an artificial floating wetland for water treatment and biodiversity enhancement. Developed without concrete or plastic materials while maintaining buoyancy, using a community-engaged, nature-based approach.", tags: ["Water treatment", "Biodiversity", "Sustainable design"] },
-  { title: "Community-Led Floating Islands", org: "EGIS Team up for Climate Challenge, Italy", text: "AquaRevive Nepal: restoring urban waterways through community-led floating islands. Competed internationally, placing 5th among global teams.", tags: ["Climate action", "Urban waterways", "International"] },
+  { title: "Floating Wetland System", org: "SENSE Nepal", text: "Design and construction of an artificial floating wetland for water treatment and biodiversity enhancement. Developed without concrete or plastic materials while maintaining buoyancy, using a community-engaged, nature-based approach.", tags: ["Water treatment", "Biodiversity", "Sustainable design"],
+    photos: ["img/projects/ftw-on-lake.jpg", "img/projects/ftw-bamboo-build.jpg", "img/projects/ftw-bamboo-frame.jpg", "img/projects/ftw-plants.jpg"],
+    video: { src: "media/taudaha-wetland.mp4", poster: "media/taudaha-wetland.jpg", caption: "Floating treatment wetland at Taudaha, built with the community" } },
+  { title: "Community-Led Floating Islands", org: "EGIS Team up for Climate Challenge, Italy", text: "AquaRevive Nepal: restoring urban waterways through community-led floating islands. Competed internationally, placing 5th among global teams.", tags: ["Climate action", "Urban waterways", "International"],
+    photos: ["img/projects/aquarevive-bamboo-haul.jpg", "img/projects/aquarevive-community.jpg", "img/projects/aquarevive-taudaha.jpg"] },
   { title: "Rain Garden Project", org: "SENSE Nepal, Jugal School, Kapan", text: "Supervised planning and implementation of a rain garden as a nature-based stormwater management solution. Guided students and stakeholders on site layout, drainage pathways, and maintenance.", tags: ["Stormwater management", "Community", "Education"] },
   { title: "Project Prabaha", org: "Engineers Without Borders, Pulchowk", text: "Supervised the planning and implementation of a sanitary pad vending machine at Shree Mansingh Dharma Secondary School, supporting menstrual equity.", tags: ["Social impact", "Community development", "Inclusion"] }
 ];
@@ -137,6 +140,21 @@ const CERTIFICATES = [
 ];
 
 const CERT_GROUPS = { climate: "Climate and hazards", water: "Water and environment", lead: "Leadership", skills: "Skills and roles" };
+
+/* SWIMMING: each clip has a video file, a still image shown before it plays, a title and a line of text. */
+const SWIMMING = {
+  intro: "The pool is where I reset. Here are a few clips from my Instagram stories: different strokes, a little technique, and some quiet time underwater.",
+  url: "https://www.instagram.com/ishaanchamp101/", handle: "@ishaanchamp101",
+  clips: [
+    { title: "Breaststroke, backstroke & freestyle", text: "Me and my obsession with swimming, all three strokes in one session.", src: "media/swim-montage.mp4", poster: "media/swim-montage.jpg" },
+    { title: "Freestyle laps", text: "Steady freestyle, length after length.", src: "media/swim-freestyle.mp4", poster: "media/swim-freestyle.jpg" },
+    { title: "Butterfly practice", text: "Practising butterfly, with a few tips I picked up.", src: "media/swim-butterfly.mp4", poster: "media/swim-butterfly.jpg" },
+    { title: "Meditating underwater", text: "Sitting still at the bottom of the pool. My favourite kind of quiet.", src: "media/swim-meditate.mp4", poster: "media/swim-meditate.jpg" },
+    { title: "Gliding", text: "Love gliding in water.", src: "media/swim-glide.mp4", poster: "media/swim-glide.jpg" },
+    { title: "Jumping in", text: "Fun times at the pool.", src: "media/swim-dive.mp4", poster: "media/swim-dive.jpg" }
+  ]
+};
+QUOTES.swimming = "Out on the water, every stroke is a little bit of freedom.";
 
 const MEDIA = {
   recipes: { intro: "Cooking and baking are how I unwind. Here are a few glimpses of what I have been making, straight from my TikTok.", url: "https://www.tiktok.com/@ishaanchamp101", where: "TikTok", handle: "@ishaanchamp101", items: ["Glimpse 01", "Glimpse 02", "Glimpse 03"] },
