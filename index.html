@@ -206,21 +206,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .poster .bt b{font:400 clamp(20px,2.2vw,28px) "Gilda Display",serif}
 .poster small{display:block;margin-top:6px;font-style:italic;opacity:.8}
 /* languages */
-.langs{margin-top:clamp(36px,5vw,64px);display:grid;gap:clamp(26px,3vw,40px);max-width:1000px}
+.langh{font-weight:400;font-size:clamp(26px,2.6vw,36px);margin:clamp(28px,3vw,40px) 0 0}
+.langs{margin-top:22px;display:grid;gap:22px;max-width:1000px}
 .lang .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
-.lang .top b{font:400 clamp(22px,2.4vw,32px) "Gilda Display",serif}
+.lang .top b{font:400 clamp(18px,1.8vw,24px) "Gilda Display",serif}
 .lang .top span{color:#bdbdbd;font-size:14px}
 .lang .top i{font-style:normal;font-weight:600;color:var(--btn);margin-left:10px}
 .track{position:relative;height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#1e1e1e 0 10px,#262626 10px 20px);border:1px solid #333}
 .fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#2d6a3a,#e8d6ab);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.boat{position:absolute;top:50%;width:48px;transform:translate(-60%,-82%);left:0;transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
+.boat{position:absolute;top:50%;width:38px;transform:translate(-60%,-82%);left:0;transition:left 1.6s cubic-bezier(.2,.7,.2,1)}
 .langs.go .fill{width:var(--p)}.langs.go .boat{left:var(--p)}
 @media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
 .anchor-foot{display:inline-flex;gap:8px;align-items:center}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#languages">Languages</a><a href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
 <section id="home" aria-label="Home">
@@ -247,13 +248,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 <section class="sec" id="about"><div class="wrap about">
- <div><h2 class="serif">About Me</h2><p class="quote" data-q="about"></p><div id="aboutText" style="margin-top:26px"></div></div>
+ <div><h2 class="serif">About Me</h2><p class="quote" data-q="about"></p><div id="aboutText" style="margin-top:26px"></div>
+  <h3 class="serif langh">Languages I Speak</h3>
+  <div class="langs" id="langList"></div></div>
  <figure class="poster" style="margin:0"><div class="w">WANTED</div><img id="aboutPhoto" alt="Ishan by a river barrage, arms crossed"><div class="nm">ISHAN SIMKHADA</div><div class="bt"><span>Bounty</span><b>3,000,000,000</b></div><small>For building resilient, sustainable communities</small></figure>
-</div></section>
-
-<section class="sec" id="languages"><div class="wrap">
- <h2 class="serif">Languages I Speak</h2><p class="quote" data-q="languages"></p>
- <div class="langs" id="langList"></div>
 </div></section>
 
 <section class="sec inv" id="involvements"><div class="wrap">
@@ -326,7 +324,7 @@ $("#langList").innerHTML=LANGUAGES.map(l=>`<div class="lang" style="--p:${Math.m
 const ll=$("#langList");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ll.classList.add("go");io.disconnect()}},{threshold:.3});io.observe(ll)}else ll.classList.add("go");
 // waves between sections that change colour; a little ship sails the first one
-const C={home:"#000",education:"#255d2f",about:"#000",languages:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",others:"#fff",contact:"#000"};
+const C={home:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",others:"#fff",contact:"#000"};
 const ids=Object.keys(C);
 ids.forEach((id,i)=>{const nx=ids[i+1];if(!nx||C[id]===C[nx])return;const d=document.createElement("div");d.className="wave";d.setAttribute("aria-hidden","true");d.style.setProperty("--from",C[id]);d.style.setProperty("--to",C[nx]);
  const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
