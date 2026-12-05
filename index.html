@@ -221,6 +221,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
 .anchor-foot{display:inline-flex;gap:8px;align-items:center}
 
+/* solo pages: work, research, projects, involvements, certificates open on their own */
+.soloback{display:none;justify-content:flex-end;margin-bottom:10px}body.solo .soloback{display:flex}
+.soloback .back{color:inherit;opacity:.8}.soloback .back:hover{opacity:1}
 /* extras + music */
 .isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
 .isle{position:relative;display:block;text-decoration:none;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;background:#111}
@@ -364,10 +367,15 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(e
 // waves between sections that change colour; a little ship sails the first one
 const C={home:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",others:"#fff",contact:"#000"};
 const ids=Object.keys(C);
-ids.forEach((id,i)=>{const nx=ids[i+1];if(!nx||C[id]===C[nx])return;const d=document.createElement("div");d.className="wave";d.setAttribute("aria-hidden","true");d.style.setProperty("--from",C[id]);d.style.setProperty("--to",C[nx]);
- const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
- d.innerHTML=`<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg>`+(id==="home"?`<div class="sailer">${boat}</div>`:"");
- document.getElementById(nx).before(d)});
+const SOLO=["work","research","projects","involvements","others"];
+const wavePath=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
+const mkWave=(from,to,ship)=>{const d=document.createElement("div");d.className="wave mwave";d.setAttribute("aria-hidden","true");d.style.setProperty("--from",from);d.style.setProperty("--to",to);
+ d.innerHTML=`<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${wavePath(55,22)}"/><path d="${wavePath(75,16)}"/></svg>`+(ship?`<div class="sailer">${boat}</div>`:"");return d};
+function drawWaves(list,soloId){document.querySelectorAll(".mwave").forEach(w=>w.remove());
+ if(soloId){document.getElementById(soloId).after(mkWave(C[soloId],"#161616",true));return}
+ let first=true;list.forEach((id,i)=>{const nx=list[i+1];if(!nx||C[id]===C[nx])return;document.getElementById(nx).before(mkWave(C[id],C[nx],first));first=false})}
+// each solo section gets a "back" link at the top
+SOLO.forEach(id=>{const w=document.querySelector(`#${id} .wrap`);w.insertAdjacentHTML("afterbegin",`<div class="soloback"><a class="back" href="#home">← Back to home</a></div>`)});
 $("#eduList").innerHTML=EDUCATION.map((e,i)=>`<div class="erow ${i%2?"r":""}"><img src="${esc(e.photo)}" alt="${esc(e.school)}"><div class="t"><b>${esc(e.school)}</b><br>${esc(e.level)}<br>${esc(e.years)}${e.result?`<br>${esc(e.result)}`:""}</div></div>`).join("");
 $("#aboutText").innerHTML=ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")+`<p>I work with ${esc(SOFTWARE.join(", "))}, and I am building toward a career in engineering and project management.</p>`;
 $("#invList").innerHTML=INVOLVEMENTS.map(v=>`<div class="row"><div class="role">${esc(v.role)}</div><div class="who"><div>${esc(v.name)}${v.org?`<br>${esc(v.org)}`:""}<br>${esc(v.years)}</div></div><i class="dot"></i></div>`).join("");
@@ -438,10 +446,12 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h);
- document.body.classList.toggle("alt",isView);
+function route(){document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h),solo=SOLO.includes(h);
+ document.body.classList.toggle("alt",isView);document.body.classList.toggle("solo",solo);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
- if(isView){scrollTo(0,0);document.title=`${TITLE[h]} · ${SITE.name}`}
+ ids.forEach(id=>{document.getElementById(id).style.display=solo?(id===h?"":"none"):(SOLO.includes(id)?"none":"")});
+ if(!isView)drawWaves(ids.filter(id=>!SOLO.includes(id)),solo?h:null);
+ if(isView||solo){scrollTo(0,0);const t=isView?TITLE[h]:(document.querySelector(`#${h} h2`)||{}).textContent;document.title=`${t} · ${SITE.name}`}
  else{document.title=SITE.name;const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())}}
 addEventListener("hashchange",route);route();
 }
