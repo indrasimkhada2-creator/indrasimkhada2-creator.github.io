@@ -221,6 +221,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
 .anchor-foot{display:inline-flex;gap:8px;align-items:center}
 
+/* extras + music */
+.isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
+.isle{position:relative;display:block;text-decoration:none;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;background:#111}
+.isle img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(.25) brightness(.8);transition:transform .5s,filter .5s}
+.isle:hover img{transform:scale(1.04);filter:none}
+.isle .cap{position:absolute;inset:auto 0 0 0;padding:22px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.isle b{display:block;font:400 clamp(30px,3.6vw,46px)/1.1 "Instrument Sans",sans-serif}
+.isle span{color:#cfcfcf;font-size:15px}
+.isle .go{display:inline-block;margin-top:10px;color:var(--btn);font-weight:600;font-size:14px}
+.isle:hover{border-color:var(--btn)}
+.insts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.insts span{border:1px solid #3a3a3a;border-radius:999px;padding:4px 14px;font-size:13px;color:#cfcfcf}
+.tunes{columns:3 260px;column-gap:clamp(16px,2.6vw,32px);margin-top:40px}
+.tune{break-inside:avoid;margin:0 0 clamp(16px,2.6vw,32px)}
+.tune video{width:100%;max-height:560px;background:#111;border:1px solid #2a2a2a;border-radius:16px;display:block}
+.tune figcaption{margin-top:12px}.tune b{display:block;font-size:19px}.tune i{font-style:normal;color:var(--btn);font-size:12px;font-weight:700;letter-spacing:.05em;margin-right:8px}.tune span{color:#9a9a9a;font-size:14px}
+.vsea{margin-top:60px}.vbot{background:#161616}.vbot .vfoot{margin-top:0;border-top:0}
+@media(max-width:640px){.isles{grid-template-columns:1fr}}
 /* swimming + project media */
 .swims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:40px}
 .swim{margin:0}
@@ -253,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
    <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
    <a class="b" href="#involvements">Involvements</a><a class="b" href="#others">Others</a><a class="b" href="#contact">Contact</a>
-   <a class="b swim" href="#swimming">Swimming</a>
+   <a class="b swim" href="#extras">Extras</a>
   </nav>
   <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
  </div>
@@ -316,7 +333,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section class="view" data-view="recipes" aria-label="Recipes by Ishan"></section>
 <section class="view" data-view="gadgets" aria-label="Gadget reviews"></section>
+<section class="view" data-view="extras" aria-label="Extras"></section>
 <section class="view" data-view="swimming" aria-label="Swimming"></section>
+<section class="view" data-view="music" aria-label="Music"></section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview">
  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption>
@@ -363,21 +382,35 @@ $("#collab").href="mailto:"+SITE.email;
 
 let lf=null;
 // recipes + gadgets views (same layout as the Canva pages)
-const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming"};
+const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music"};
+const VIEWS=["recipes","gadgets","extras","swimming","music"];
+const sea=()=>{const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};return `<div class="wave vsea" aria-hidden="true" style="--from:#000;--to:#161616"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg><div class="sailer">${boat}</div></div>`};
+const logq=k=>QUOTES[k]?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES[k])}</em></p>`:"";
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
  document.querySelector(`[data-view=${k}]`).innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div>
- <h2>${TITLE[k]}</h2><p class="intro">${esc(m.intro)}</p>
+ <h2>${TITLE[k]}</h2><p class="intro">${esc(m.intro)}</p>${logq(k)}
  <div class="vids">${m.items.map((it,i)=>`<a class="vid" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="box"><span class="num">0${i+1}</span><span class="play"></span></div><b>${esc(it)}</b><span>Watch on ${esc(m.where)} ↗</span></a>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">Follow me on ${esc(m.where)} ↗</a><span>${esc(m.handle)}</span></div>
- <div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div>`}
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
 
 // swimming page
-{const m=SWIMMING;document.querySelector('[data-view=swimming]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.swimming}</span><a class="back" href="#home">← Back to home</a></div>
- <h2>Swimming</h2><p class="intro">${esc(m.intro)}</p>${QUOTES.swimming?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES.swimming)}</em></p>`:""}
+{const m=SWIMMING;document.querySelector('[data-view=swimming]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.swimming}</span><a class="back" href="#extras">← Back to Extras</a></div>
+ <h2>Swimming</h2><p class="intro">${esc(m.intro)}</p>${logq("swimming")}
  <div class="swims">${m.clips.map(c=>`<figure class="swim"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
- <div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div>`;
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`;
  document.querySelectorAll('.swim video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.swim video').forEach(o=>{if(o!==v)o.pause()})))}
+// extras page and music page
+document.querySelector('[data-view=extras]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.extras}</span><a class="back" href="#home">← Back to home</a></div>
+ <h2>Extras</h2><p class="intro">What I get up to when I'm not at a desk or on site. Pick an island.</p>${logq("extras")}
+ <div class="isles">${EXTRAS.map(x=>`<a class="isle" href="#${esc(x.id)}"><img src="${esc(x.poster)}" alt=""><div class="cap"><b>${esc(x.title)}</b><span>${esc(x.text)}</span><br><span class="go">Set course →</span></div></a>`).join("")}</div>
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`;
+{const m=MUSIC;document.querySelector('[data-view=music]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.music}</span><a class="back" href="#extras">← Back to Extras</a></div>
+ <h2>Music</h2><p class="intro">${esc(m.intro)}</p><div class="insts">${m.instruments.map(i=>`<span>${esc(i)}</span>`).join("")}</div>${logq("music")}
+ <div class="tunes">${m.clips.map(c=>`<figure class="tune"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><i>${esc(c.inst.toUpperCase())}</i><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
+ <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
+document.querySelectorAll('.view video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 // project photos
 document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(!p.photos&&!p.video)return;
  const ph=(p.photos||[]).map(x=>typeof x==="string"?{src:x,cap:""}:x).map(x=>`<button class="pph${/\.svg$/.test(x.src)?" dwg":""}" data-src="${esc(x.src)}" data-cap="${esc(x.cap||"")}" aria-label="Enlarge: ${esc(x.cap||p.title)}"><img src="${esc(x.src)}" alt="${esc(x.cap||"")}" loading="lazy" onload="const r=this.naturalWidth/this.naturalHeight||1;this.parentNode.style.flex=r+' 1 '+Math.round(r*120)+'px'"></button>`).join("");
@@ -405,7 +438,7 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){const h=location.hash.slice(1);const isView=h==="recipes"||h==="gadgets"||h==="swimming";
+function route(){document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h);
  document.body.classList.toggle("alt",isView);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  if(isView){scrollTo(0,0);document.title=`${TITLE[h]} · ${SITE.name}`}

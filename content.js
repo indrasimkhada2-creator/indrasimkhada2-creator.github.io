@@ -41,7 +41,7 @@ const QUOTES = {
 };
 
 const ABOUT = [
-  "I’m Ishan Simkhada, and I like to think of myself as someone who is always exploring. Some days you will find me cooking or baking something random I came across; other days I am swimming, watching anime, or just listening to music and trying out different instruments.",
+  "I’m Ishan Simkhada, and I like to think of myself as someone who is always exploring. Some days you will find me cooking or baking something random I came across; other days I am swimming, watching anime, or just listening to music of every kind and playing the keyboard or guitar.",
   "Alongside that, I am a civil engineering student with a strong interest in project management, sustainability, disaster risk reduction, structural analysis, and transportation engineering. I enjoy understanding how engineering systems connect in the real world and how practical solutions can create more resilient and sustainable communities."
 ];
 /* LANGUAGES: level is a percent (0–100). Change the numbers or labels any time. */
@@ -104,7 +104,18 @@ const PROJECTS = [
       { src: "img/projects/raingarden-site-steps.jpg", cap: "Site visit: terraces beside the steps" },
       { src: "img/projects/raingarden-site-channel.jpg", cap: "Vegetated channel slowing runoff" },
       { src: "img/projects/raingarden-site-wall.jpg", cap: "Retaining wall and outlet pipes" }] },
-  { title: "Project Prabaha", org: "Engineers Without Borders, Pulchowk", text: "Supervised the planning and implementation of a sanitary pad vending machine at Shree Mansingh Dharma Secondary School, supporting menstrual equity.", tags: ["Social impact", "Community development", "Inclusion"] }
+  { title: "Project Prabaha", org: "Engineers Without Borders, Pulchowk", text: "Supervised the planning and implementation of a sanitary pad vending machine at Shree Mansingh Dharma Secondary School, supporting menstrual equity.", tags: ["Social impact", "Community development", "Inclusion"],
+    photos: [
+      { src: "img/projects/prabaha-01.jpg", cap: "Installing the sanitary pad vending machine with the school" },
+      { src: "img/projects/prabaha-02.jpg", cap: "Team EWB Pulchowk, Soch Ko Udaan and Pad2Go with the school staff" },
+      { src: "img/projects/prabaha-03.jpg", cap: "Marking the date of Project Prabaha at Mansingh Dharma School" },
+      { src: "img/projects/prabaha-04.jpg", cap: "Session with students of grades 7 to 10" },
+      { src: "img/projects/prabaha-05.jpg", cap: "A full hall for the awareness session" },
+      { src: "img/projects/prabaha-06.jpg", cap: "Students raising questions" },
+      { src: "img/projects/prabaha-07.jpg", cap: "Breaking the silence around menstruation" },
+      { src: "img/projects/prabaha-08.jpg", cap: "Smiles after the session" },
+      { src: "img/projects/prabaha-09.jpg", cap: "Listening in" },
+      { src: "img/projects/prabaha-10.jpg", cap: "Hands up for the quiz" }] }
 ];
 
 const RESEARCH = [
@@ -177,6 +188,29 @@ const SWIMMING = {
   ]
 };
 QUOTES.swimming = "Out on the water, every stroke is a little bit of freedom.";
+QUOTES.extras = "Even the longest voyage needs a little time ashore.";
+QUOTES.music = "Every ship needs a song to sail by.";
+
+/* EXTRAS: the pages behind the "Extras" button on the home page */
+const EXTRAS = [
+  { id: "swimming", title: "Swimming", text: "Strokes, drills and quiet time underwater.", poster: "media/swim-montage.jpg" },
+  { id: "music", title: "Music", text: "Keyboard and guitar covers, from sea shanties to rock solos.", poster: "media/music-binks-sake.jpg" }
+];
+
+/* MUSIC: clips from my Instagram. Each has a video, a still image, a title, the instrument and a line of text. */
+const MUSIC = {
+  intro: "I love music, all kinds of it: classical, film scores, rock, anime soundtracks and whatever is playing at the time. When I need a break from engineering, I sit down at the keyboard or pick up the guitar.",
+  instruments: ["Keyboard", "Guitar"],
+  url: "https://www.instagram.com/ishaanchamp101/", handle: "@ishaanchamp101",
+  clips: [
+    { title: "Binks' Sake", inst: "Keyboard", text: "The One Piece sea shanty, of course.", src: "media/music-binks-sake.mp4", poster: "media/music-binks-sake.jpg" },
+    { title: "River Flows in You", inst: "Keyboard", text: "Yiruma's piece, one of my favourites to play.", src: "media/music-river-flows.mp4", poster: "media/music-river-flows.jpg" },
+    { title: "Canon in D", inst: "Keyboard", text: "Pachelbel's Canon, the classic.", src: "media/music-canon-in-d.mp4", poster: "media/music-canon-in-d.jpg" },
+    { title: "My Heart Will Go On", inst: "Keyboard", text: "Played by me.", src: "media/music-my-heart.mp4", poster: "media/music-my-heart.jpg" },
+    { title: "Hotel California", inst: "Guitar", text: "My cover on acoustic guitar.", src: "media/music-hotel-california.mp4", poster: "media/music-hotel-california.jpg" },
+    { title: "November Rain (solo)", inst: "Guitar", text: "Having a go at the guitar solo.", src: "media/music-november-rain.mp4", poster: "media/music-november-rain.jpg" }
+  ]
+};
 
 const MEDIA = {
   recipes: { intro: "Cooking and baking are how I unwind. Here are a few glimpses of what I have been making, straight from my TikTok.", url: "https://www.tiktok.com/@ishaanchamp101", where: "TikTok", handle: "@ishaanchamp101", items: ["Glimpse 01", "Glimpse 02", "Glimpse 03"] },
