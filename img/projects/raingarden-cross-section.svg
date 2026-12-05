@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="'Courier New',monospace" font-size="17">
+<title>Rain garden typical cross-section (schematic, not to scale)</title>
+<defs>
+ <pattern id="soil" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22L22 0M-6 6L6-6M16 28L28 16" stroke="#555" stroke-width="1"/></pattern>
+ <pattern id="native" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40L40 0" stroke="#777" stroke-width="1"/><path d="M0 20L20 0M20 40L40 20" stroke="#777" stroke-width="1" stroke-dasharray="4 4"/></pattern>
+ <pattern id="sand" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#444"/><circle cx="10" cy="9" r="1" fill="#444"/><circle cx="6" cy="12" r=".8" fill="#444"/></pattern>
+ <pattern id="gravel" width="36" height="30" patternUnits="userSpaceOnUse"><ellipse cx="9" cy="8" rx="7" ry="5" fill="none" stroke="#333" stroke-width="1.3"/><ellipse cx="27" cy="12" rx="6" ry="6" fill="none" stroke="#333" stroke-width="1.3"/><ellipse cx="14" cy="23" rx="8" ry="5" fill="none" stroke="#333" stroke-width="1.3"/><ellipse cx="32" cy="27" rx="4" ry="3" fill="none" stroke="#333" stroke-width="1.3"/></pattern>
+ <pattern id="mulch" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M1 7l6-3M9 8l6-4" stroke="#333" stroke-width="1.4"/></pattern>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#111"/></marker>
+ <marker id="tk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 9L9 1" stroke="#111" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1400" height="900" fill="#fff"/>
+<rect x="12" y="12" width="1376" height="876" fill="none" stroke="#111" stroke-width="3"/>
+<!-- native ground -->
+<path d="M60 300H330L420 330H980L1070 300H1340V760H60Z" fill="url(#native)" stroke="none"/>
+<!-- excavation outline -->
+<path d="M330 300L420 330V700H980V330L1070 300" fill="none" stroke="#111" stroke-width="2.5"/>
+<!-- gravel 300 -->
+<rect x="420" y="580" width="560" height="120" fill="#fff"/><rect x="420" y="580" width="560" height="120" fill="url(#gravel)" stroke="#111" stroke-width="1.5"/>
+<!-- filter media 450 -->
+<rect x="420" y="400" width="560" height="180" fill="#fff"/><rect x="420" y="400" width="560" height="180" fill="url(#sand)" stroke="#111" stroke-width="1.5"/>
+<!-- planting soil -->
+<rect x="420" y="360" width="560" height="40" fill="#fff"/><rect x="420" y="360" width="560" height="40" fill="url(#soil)" stroke="#111" stroke-width="1.5"/>
+<!-- mulch -->
+<rect x="420" y="330" width="560" height="30" fill="#fff"/><rect x="420" y="330" width="560" height="30" fill="url(#mulch)" stroke="#111" stroke-width="1.5"/>
+<!-- geotextile -->
+<path d="M420 580H980" stroke="#111" stroke-width="2" stroke-dasharray="14 5 3 5"/>
+<!-- ponding water -->
+<path d="M395 322H1005" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="10 6"/>
+<path d="M690 312l8 10 8-10" fill="none" stroke="#1f5fa8" stroke-width="2"/><path d="M684 300h28" stroke="#1f5fa8" stroke-width="2"/>
+<!-- percolation drum -->
+<rect x="640" y="520" width="120" height="170" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<g fill="#111"><circle cx="665" cy="550" r="5"/><circle cx="700" cy="550" r="5"/><circle cx="735" cy="550" r="5"/><circle cx="665" cy="590" r="5"/><circle cx="700" cy="590" r="5"/><circle cx="735" cy="590" r="5"/><circle cx="665" cy="630" r="5"/><circle cx="700" cy="630" r="5"/><circle cx="735" cy="630" r="5"/><circle cx="665" cy="668" r="5"/><circle cx="700" cy="668" r="5"/><circle cx="735" cy="668" r="5"/></g>
+<rect x="632" y="510" width="136" height="12" fill="#111"/>
+<!-- perforated underdrain -->
+<rect x="760" y="636" width="380" height="26" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<g fill="#111"><circle cx="790" cy="649" r="4"/><circle cx="825" cy="649" r="4"/><circle cx="860" cy="649" r="4"/><circle cx="895" cy="649" r="4"/><circle cx="930" cy="649" r="4"/><circle cx="965" cy="649" r="4"/></g>
+<path d="M1140 649h70" stroke="#111" stroke-width="2" marker-end="url(#ar)"/>
+<!-- overflow riser -->
+<rect x="470" y="300" width="22" height="100" fill="#fff" stroke="#111" stroke-width="2"/>
+<!-- inlet -->
+<path d="M150 255H330" stroke="#1f5fa8" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="110" y="120" width="24" height="135" fill="#fff" stroke="#111" stroke-width="2"/><path d="M134 255H180" stroke="#111" stroke-width="2"/>
+<!-- plants -->
+<g stroke="#111" stroke-width="2" fill="none"><path d="M520 330c0-40-14-60-30-80M520 330c0-45 10-70 28-88M520 330c-6-30-24-42-44-50"/><path d="M700 330c0-55-10-80-24-104M700 330c2-55 16-82 34-100M700 330c-10-34-30-46-52-54M700 330c8-34 30-48 52-52"/><path d="M880 330c0-40-14-60-30-80M880 330c0-45 10-70 28-88M880 330c6-30 24-42 44-50"/></g>
+<!-- dimension line -->
+<g stroke="#111" stroke-width="1.4"><path d="M1010 322V700"/><path d="M1000 322h20M1000 360h20M1000 400h20M1000 580h20M1000 700h20"/></g>
+<g fill="#fff"><rect x="1024" y="333" width="92" height="20"/><rect x="1024" y="372" width="112" height="20"/><rect x="1024" y="482" width="160" height="20"/><rect x="1024" y="596" width="112" height="20"/></g><g font-size="15" fill="#111"><text x="1028" y="348">75 mulch</text><text x="1028" y="387">100 topsoil</text><text x="1028" y="497">450 filter media</text><text x="1028" y="611">300 gravel</text></g>
+<g stroke="#111" stroke-width="1.4"><path d="M420 760V730M980 760V730M420 745H980" marker-start="url(#tk)" marker-end="url(#tk)"/></g>
+<text x="700" y="740" text-anchor="middle" font-size="15">WIDTH TO SUIT CATCHMENT</text>
+<!-- leaders + labels -->
+<g stroke="#111" stroke-width="1.3" fill="none"><path d="M548 270L560 200H600"/><path d="M700 322L760 230H800"/><path d="M481 300L400 170H360"/><path d="M450 345L250 395H230"/><path d="M450 380L250 450H230"/><path d="M470 500L250 530H230"/><path d="M450 580L250 600H230"/><path d="M480 650L250 680H230"/><path d="M700 690L700 800"/><path d="M900 662L940 800"/></g>
+<g fill="#111" font-weight="700">
+<text x="606" y="205">NATIVE PLANTS</text>
+<text x="806" y="226">150 PONDING ZONE</text>
+<text x="160" y="160" text-anchor="end"> </text>
+<text x="356" y="165" text-anchor="end">OVERFLOW RISER</text>
+<text x="226" y="400" text-anchor="end">MULCH</text>
+<text x="226" y="455" text-anchor="end">PLANTING SOIL</text>
+<text x="226" y="525" text-anchor="end">SAND + COMPOST</text>
+<text x="226" y="545" text-anchor="end">FILTER MEDIA</text>
+<text x="226" y="605" text-anchor="end">GEOTEXTILE</text>
+<text x="226" y="685" text-anchor="end">WASHED GRAVEL</text>
+<text x="700" y="822" text-anchor="middle">PERFORATED PERCOLATION DRUM</text>
+<text x="950" y="822">Ø100 PERFORATED PIPE</text>
+<rect x="1214" y="622" width="100" height="24" fill="#fff"/><text x="1220" y="640">TO DRAIN</text>
+<text x="150" y="245">ROOF RUNOFF IN</text>
+<rect x="1194" y="272" width="130" height="24" fill="#fff"/><text x="1200" y="290">NATIVE SOIL</text>
+</g>
+<!-- title block -->
+<g><rect x="1050" y="40" width="320" height="120" fill="#fff" stroke="#111" stroke-width="2"/><path d="M1050 80H1370M1050 120H1370M1230 120V160" stroke="#111" stroke-width="1.5"/>
+<text x="1062" y="68" font-weight="700" font-size="18">RAIN GARDEN</text><text x="1062" y="108" font-size="15">TYPICAL CROSS-SECTION</text>
+<text x="1062" y="146" font-size="13">ALL DIMS IN mm</text><text x="1242" y="146" font-size="13">NOT TO SCALE</text></g>
+</svg>

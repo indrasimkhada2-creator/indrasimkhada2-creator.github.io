@@ -80,8 +80,30 @@ const PROJECTS = [
     photos: ["img/projects/ftw-on-lake.jpg", "img/projects/ftw-bamboo-build.jpg", "img/projects/ftw-bamboo-frame.jpg", "img/projects/ftw-plants.jpg"],
     video: { src: "media/taudaha-wetland.mp4", poster: "media/taudaha-wetland.jpg", caption: "Floating treatment wetland at Taudaha, built with the community" } },
   { title: "Community-Led Floating Islands", org: "EGIS Team up for Climate Challenge, Italy", text: "AquaRevive Nepal: restoring urban waterways through community-led floating islands. Competed internationally, placing 5th among global teams.", tags: ["Climate action", "Urban waterways", "International"],
-    photos: ["img/projects/aquarevive-bamboo-haul.jpg", "img/projects/aquarevive-community.jpg", "img/projects/aquarevive-taudaha.jpg"] },
-  { title: "Rain Garden Project", org: "SENSE Nepal, Jugal School, Kapan", text: "Supervised planning and implementation of a rain garden as a nature-based stormwater management solution. Guided students and stakeholders on site layout, drainage pathways, and maintenance.", tags: ["Stormwater management", "Community", "Education"] },
+    photos: [
+      { src: "img/projects/aquarevive-taudaha.jpg", cap: "Taudaha Lake, our pilot site" },
+      { src: "img/projects/aquarevive-bamboo-haul.jpg", cap: "Hauling bamboo for the floating frame" },
+      { src: "img/projects/aquarevive-community.jpg", cap: "Building with the community" },
+      { src: "img/projects/aquarevive-team-up.jpg", cap: "Fondation Egis Team Up for Climate 2026" },
+      { src: "img/projects/aquarevive-mentoring-session.jpg", cap: "Online mentoring session with makesense and Egis" },
+      { src: "img/projects/aquarevive-mentor-call.jpg", cap: "One-to-one call with a mentor" },
+      { src: "img/projects/aquarevive-next-steps.jpg", cap: "Speed mentoring: next steps toward the final pitch" },
+      { src: "img/projects/aquarevive-pitch-call.jpg", cap: "Final pitch day" },
+      { src: "img/projects/aquarevive-slide-idea.jpg", cap: "Pitch slide: how a floating treatment wetland cleans water" },
+      { src: "img/projects/aquarevive-slide-solution.jpg", cap: "Pitch slide: costs, CAD model and impacts" },
+      { src: "img/projects/aquarevive-slide-plan.jpg", cap: "Pitch slide: APPA action plan and scale-up map" }] },
+  { title: "Rain Garden Project", org: "SENSE Nepal, Jugal School, Kapan", text: "Supervised planning and implementation of a rain garden as a nature-based stormwater management solution. Guided students and stakeholders on site layout, drainage pathways, and maintenance.", tags: ["Stormwater management", "Community", "Education"],
+    photos: [
+      { src: "img/projects/raingarden-cross-section.svg", cap: "Typical cross-section: mulch, planting soil, sand and compost filter, gravel with a percolation drum and perforated underdrain" },
+      { src: "img/projects/raingarden-session-intro.jpg", cap: "Rain garden session for students" },
+      { src: "img/projects/raingarden-session-design.jpg", cap: "Explaining the design layers" },
+      { src: "img/projects/raingarden-school-build.jpg", cap: "Edging and drainage channel under construction" },
+      { src: "img/projects/raingarden-school-planted.jpg", cap: "Freshly planted rain garden at the school" },
+      { src: "img/projects/raingarden-school-drain.jpg", cap: "Perforated pipe bedded in gravel along the wall" },
+      { src: "img/projects/raingarden-site-terraces.jpg", cap: "Terraced site holding rainwater" },
+      { src: "img/projects/raingarden-site-steps.jpg", cap: "Site visit: terraces beside the steps" },
+      { src: "img/projects/raingarden-site-channel.jpg", cap: "Vegetated channel slowing runoff" },
+      { src: "img/projects/raingarden-site-wall.jpg", cap: "Retaining wall and outlet pipes" }] },
   { title: "Project Prabaha", org: "Engineers Without Borders, Pulchowk", text: "Supervised the planning and implementation of a sanitary pad vending machine at Shree Mansingh Dharma Secondary School, supporting menstrual equity.", tags: ["Social impact", "Community development", "Inclusion"] }
 ];
 
